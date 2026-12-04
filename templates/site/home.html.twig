@@ -1,0 +1,218 @@
+{% extends 'site/layout.html.twig' %}
+
+{% block page_title %}Home{% endblock %}
+
+{% block content %}
+    <twig:Alert variant="brand" border="bordered" dismissible>
+        <twig:block name="icon">
+            <twig:ux:icon name="flowbite:info-circle-outline" class="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+        </twig:block>
+        <twig:Alert:Description>
+            <strong class="font-semibold">Starter template ready:</strong>
+            rename <code class="font-mono">{{ site_name }}</code> in <code class="font-mono">config/packages/twig.yaml</code> and edit pages under <code class="font-mono">templates/site/</code>.
+        </twig:Alert:Description>
+    </twig:Alert>
+
+    <section class="rounded-lg border border-default bg-neutral-secondary-soft p-6 sm:p-10">
+        <div class="max-w-3xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2">
+                <twig:Badge variant="brand" border="bordered">Symfony 8.2</twig:Badge>
+                <twig:Badge variant="gray" border="bordered">UXor 0.3.6</twig:Badge>
+                <twig:Badge variant="success" border="bordered">Turbo Drive</twig:Badge>
+            </div>
+            <h1 class="text-3xl font-bold tracking-tight text-heading sm:text-5xl">
+                Ship a clean, interactive Symfony site without frontend sprawl.
+            </h1>
+            <p class="text-base leading-relaxed text-body sm:text-lg">
+                Start with accessible navigation, light and dark theme tokens, tabbed views, native modals, validated forms, and live toast feedback — all built with Twig components, Stimulus, and Tailwind CSS.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+                <twig:Button as="a" href="{{ path('site_features') }}" size="lg">
+                    Explore features
+                    <twig:ux:icon name="flowbite:arrow-right-outline" class="ms-2 size-4" aria-hidden="true" />
+                </twig:Button>
+                <twig:Button as="a" href="{{ path('site_pricing') }}" variant="outline" size="lg">
+                    Compare plans
+                </twig:Button>
+                <twig:Button as="a" href="{{ path('site_contact') }}" variant="ghost" size="lg">
+                    Contact team
+                </twig:Button>
+            </div>
+        </div>
+
+        <div class="@container mt-8 border-t border-default pt-8">
+            <div class="grid gap-4 @2xl:grid-cols-3">
+                <twig:StatCard label="Installed UXor recipes" value="26" trend="up" change="Ready to edit" period="in templates/components" />
+                <twig:StatCard label="Node.js build tools" value="0" period="AssetMapper + Tailwind CLI" />
+                <twig:StatCard label="Theme modes" value="Light & Dark" period="Pre-paint + WCAG AA tokens" />
+            </div>
+        </div>
+    </section>
+
+    <section class="space-y-5">
+        <div class="space-y-1">
+            <h2 class="text-2xl font-semibold tracking-tight text-heading">Built to customize from day one</h2>
+            <p class="text-sm text-body">Switch tabs with clicks or arrow keys to inspect the architecture, files, and keyboard behavior.</p>
+        </div>
+
+        <twig:Tabs defaultValue="components" class="w-full">
+            <twig:Tabs:List variant="line">
+                <twig:Tabs:Trigger value="components">
+                    <twig:ux:icon name="flowbite:grid-outline" class="me-2 size-4" aria-hidden="true" />
+                    Components
+                </twig:Tabs:Trigger>
+                <twig:Tabs:Trigger value="structure">
+                    <twig:ux:icon name="flowbite:code-outline" class="me-2 size-4" aria-hidden="true" />
+                    Project layout
+                </twig:Tabs:Trigger>
+                <twig:Tabs:Trigger value="accessibility">
+                    <twig:ux:icon name="flowbite:shield-check-outline" class="me-2 size-4" aria-hidden="true" />
+                    Accessibility &amp; UX
+                </twig:Tabs:Trigger>
+            </twig:Tabs:List>
+
+            <twig:Tabs:Content value="components" class="pt-6">
+                <div class="grid gap-6 md:grid-cols-3">
+                    <twig:Card class="flex flex-col">
+                        <twig:Card:Header class="space-y-3">
+                            <span class="inline-flex size-10 items-center justify-center rounded-base bg-brand-softer text-fg-brand">
+                                <twig:ux:icon name="flowbite:grid-outline" class="size-5" aria-hidden="true" />
+                            </span>
+                            <twig:Card:Title as="h3">Owned Twig components</twig:Card:Title>
+                        </twig:Card:Header>
+                        <twig:Card:Content class="mt-2 flex-1">
+                            <p class="text-sm leading-relaxed text-body">
+                                Every UXor component lives in your repository under <code class="font-mono text-heading">templates/components/</code>, ready to adapt without fighting library overrides.
+                            </p>
+                        </twig:Card:Content>
+                        <twig:Card:Footer class="mt-6">
+                            <twig:Button as="a" href="{{ path('site_features') }}" variant="secondary" size="sm">See included recipes</twig:Button>
+                        </twig:Card:Footer>
+                    </twig:Card>
+
+                    <twig:Card class="flex flex-col">
+                        <twig:Card:Header class="space-y-3">
+                            <span class="inline-flex size-10 items-center justify-center rounded-base bg-brand-softer text-fg-brand">
+                                <twig:ux:icon name="flowbite:moon-outline" class="size-5" aria-hidden="true" />
+                            </span>
+                            <twig:Card:Title as="h3">Semantic theme tokens</twig:Card:Title>
+                        </twig:Card:Header>
+                        <twig:Card:Content class="mt-2 flex-1">
+                            <p class="text-sm leading-relaxed text-body">
+                                Colors come from <code class="font-mono text-heading">uxor.css</code> semantic roles (<code class="font-mono text-heading">bg-brand</code>, <code class="font-mono text-heading">text-heading</code>, <code class="font-mono text-heading">border-default</code>), keeping light and dark contrast aligned automatically.
+                            </p>
+                        </twig:Card:Content>
+                        <twig:Card:Footer class="mt-6">
+                            <twig:Button as="a" href="{{ path('site_help') }}" variant="secondary" size="sm">How theming works</twig:Button>
+                        </twig:Card:Footer>
+                    </twig:Card>
+
+                    <twig:Card class="flex flex-col">
+                        <twig:Card:Header class="space-y-3">
+                            <span class="inline-flex size-10 items-center justify-center rounded-base bg-brand-softer text-fg-brand">
+                                <twig:ux:icon name="flowbite:rocket-outline" class="size-5" aria-hidden="true" />
+                            </span>
+                            <twig:Card:Title as="h3">Interactive out of the box</twig:Card:Title>
+                        </twig:Card:Header>
+                        <twig:Card:Content class="mt-2 flex-1">
+                            <p class="text-sm leading-relaxed text-body">
+                                Turbo Drive page transitions, native modals, mobile drawers, dismissible alerts, validated forms, and live toasts work immediately with zero bundler setup.
+                            </p>
+                        </twig:Card:Content>
+                        <twig:Card:Footer class="mt-6">
+                            <twig:Button as="a" href="{{ path('site_contact') }}" variant="secondary" size="sm">Try the contact form</twig:Button>
+                        </twig:Card:Footer>
+                    </twig:Card>
+                </div>
+            </twig:Tabs:Content>
+
+            <twig:Tabs:Content value="structure" class="pt-6">
+                <div class="grid gap-6 lg:grid-cols-3">
+                    <div class="relative overflow-x-auto rounded-base border border-default bg-neutral-primary-soft shadow-xs lg:col-span-2">
+                        <twig:Table>
+                            <twig:Table:Header>
+                                <twig:Table:Row>
+                                    <twig:Table:Head>Path</twig:Table:Head>
+                                    <twig:Table:Head>Purpose</twig:Table:Head>
+                                </twig:Table:Row>
+                            </twig:Table:Header>
+                            <twig:Table:Body>
+                                <twig:Table:Row>
+                                    <twig:Table:Head scope="row" class="font-mono text-xs text-heading">src/Controller/SiteController.php</twig:Table:Head>
+                                    <twig:Table:Cell>Page routes, CSRF checks, contact validation, and flash toasts.</twig:Table:Cell>
+                                </twig:Table:Row>
+                                <twig:Table:Row>
+                                    <twig:Table:Head scope="row" class="font-mono text-xs text-heading">templates/site/layout.html.twig</twig:Table:Head>
+                                    <twig:Table:Cell>Shared navbar, mobile drawer, demo modal, footer, and toast region.</twig:Table:Cell>
+                                </twig:Table:Row>
+                                <twig:Table:Row>
+                                    <twig:Table:Head scope="row" class="font-mono text-xs text-heading">templates/components/</twig:Table:Head>
+                                    <twig:Table:Cell>Installed UXor 0.3.6 Twig components owned by your project.</twig:Table:Cell>
+                                </twig:Table:Row>
+                                <twig:Table:Row>
+                                    <twig:Table:Head scope="row" class="font-mono text-xs text-heading">assets/styles/app.css</twig:Table:Head>
+                                    <twig:Table:Cell>Tailwind v4 entry point importing Flowbite and UXor theme tokens.</twig:Table:Cell>
+                                </twig:Table:Row>
+                            </twig:Table:Body>
+                        </twig:Table>
+                    </div>
+
+                    <twig:Card class="flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <twig:Badge variant="brand">Add any recipe</twig:Badge>
+                            <h3 class="text-lg font-semibold text-heading">Expand with UXor CLI</h3>
+                            <p class="text-sm leading-relaxed text-body">
+                                Search all 64 UXor recipes via Mate or <code class="font-mono text-heading">vendor/bin/uxor catalog</code>, install with <code class="font-mono text-heading">ux:install</code>, and run <code class="font-mono text-heading">composer build</code>.
+                            </p>
+                        </div>
+                        <twig:Button as="a" href="{{ path('site_help') }}" variant="outline" size="sm" class="w-full">Read customization FAQ</twig:Button>
+                    </twig:Card>
+                </div>
+            </twig:Tabs:Content>
+
+            <twig:Tabs:Content value="accessibility" class="pt-6">
+                <div class="grid gap-6 md:grid-cols-2">
+                    <twig:Card class="space-y-3">
+                        <h3 class="text-lg font-semibold text-heading">Keyboard-first patterns</h3>
+                        <p class="text-sm leading-relaxed text-body">
+                            Tabs implement WAI-ARIA arrow-key navigation, modals and mobile drawers trap focus natively inside <code class="font-mono text-heading">&lt;dialog&gt;</code>, and every interactive overlay closes cleanly on Escape.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-2 pt-2 text-xs text-body">
+                            <span>Try:</span>
+                            <twig:Kbd>Tab</twig:Kbd>
+                            <twig:Kbd>←</twig:Kbd>
+                            <twig:Kbd>→</twig:Kbd>
+                            <twig:Kbd>Esc</twig:Kbd>
+                        </div>
+                    </twig:Card>
+
+                    <twig:Card class="space-y-3">
+                        <h3 class="text-lg font-semibold text-heading">Turbo-safe state</h3>
+                        <p class="text-sm leading-relaxed text-body">
+                            Theme preferences apply before first paint via <code class="font-mono text-heading">theme-init.js</code>, toasts survive Turbo redirects in a permanent live region, and transient overlays close before snapshots are cached.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-2 pt-2">
+                            <twig:Badge variant="success" border="bordered">No FOUC</twig:Badge>
+                            <twig:Badge variant="gray" border="bordered">Reduced motion aware</twig:Badge>
+                        </div>
+                    </twig:Card>
+                </div>
+            </twig:Tabs:Content>
+        </twig:Tabs>
+    </section>
+
+    <section class="rounded-lg border border-default bg-neutral-primary-soft p-6 shadow-xs sm:p-8">
+        <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+            <div class="max-w-xl space-y-1.5">
+                <h2 class="text-xl font-semibold tracking-tight text-heading">Ready to make this starter yours?</h2>
+                <p class="text-sm text-body">
+                    Test the validated contact form with live toast notifications, or compare the starter pricing layout.
+                </p>
+            </div>
+            <div class="flex shrink-0 flex-wrap items-center gap-3">
+                <twig:Button as="a" href="{{ path('site_contact') }}">Send a message</twig:Button>
+                <twig:Button as="a" href="{{ path('site_pricing') }}" variant="outline">View pricing</twig:Button>
+            </div>
+        </div>
+    </section>
+{% endblock %}

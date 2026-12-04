@@ -1,0 +1,157 @@
+{% extends 'site/layout.html.twig' %}
+
+{% block page_title %}Contact{% endblock %}
+
+{% block content %}
+    <twig:PageHeader title="Contact" description="Try submitting empty or valid fields to see server-side validation, HTTP 422 inline errors, and live toast feedback.">
+        <twig:block name="before">
+            <div class="mb-3">
+                <twig:Breadcrumb>
+                    <twig:Breadcrumb:Item href="{{ path('site_home') }}">
+                        <twig:ux:icon name="flowbite:home-solid" class="size-4" aria-hidden="true" />
+                        Home
+                    </twig:Breadcrumb:Item>
+                    <twig:Breadcrumb:Item>Contact</twig:Breadcrumb:Item>
+                </twig:Breadcrumb>
+            </div>
+        </twig:block>
+        <twig:block name="actions">
+            <twig:Button as="a" href="{{ path('site_help') }}" variant="outline">Browse FAQ</twig:Button>
+        </twig:block>
+    </twig:PageHeader>
+
+    {% for summary in app.flashes('contact_submitted') %}
+        <twig:Alert variant="success" border="bordered" dismissible>
+            <twig:block name="icon">
+                <twig:ux:icon name="flowbite:check-circle-outline" class="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+            </twig:block>
+            <twig:Alert:Title>Submission received</twig:Alert:Title>
+            <twig:Alert:Description>
+                Logged in this demo flow: <strong class="font-medium">{{ summary }}</strong>. Connect Symfony Mailer or Doctrine inside <code class="font-mono">SiteController::contact()</code> to persist or send live emails.
+            </twig:Alert:Description>
+        </twig:Alert>
+    {% endfor %}
+
+    {% if errors.form is defined %}
+        <twig:Alert variant="danger" border="bordered">
+            <twig:block name="icon">
+                <twig:ux:icon name="flowbite:info-circle-outline" class="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+            </twig:block>
+            <twig:Alert:Description>{{ errors.form }}</twig:Alert:Description>
+        </twig:Alert>
+    {% endif %}
+
+    <div class="grid gap-8 lg:grid-cols-3">
+        <twig:Card class="lg:col-span-2">
+            <form method="post" action="{{ path('site_contact') }}" novalidate class="space-y-6">
+                <input type="hidden" name="_token" value="{{ csrf_token('site_contact') }}">
+
+                <div class="grid gap-6 sm:grid-cols-2">
+                    <twig:FormField for="contact_name" label="Full name" error="{{ errors.name ?? null }}" required>
+                        <twig:Input
+                            id="contact_name"
+                            name="name"
+                            type="text"
+                            value="{{ values.name }}"
+                            placeholder="Alex Rivera"
+                            autocomplete="name"
+                            aria-invalid="{{ errors.name is defined ? 'true' : 'false' }}"
+                            :aria-describedby="errors.name is defined ? 'contact_name_error' : false"
+                            required
+                        />
+                    </twig:FormField>
+
+                    <twig:FormField for="contact_email" label="Work email" error="{{ errors.email ?? null }}" required>
+                        <twig:Input
+                            id="contact_email"
+                            name="email"
+                            type="email"
+                            value="{{ values.email }}"
+                            placeholder="alex@company.example"
+                            autocomplete="email"
+                            aria-invalid="{{ errors.email is defined ? 'true' : 'false' }}"
+                            :aria-describedby="errors.email is defined ? 'contact_email_error' : false"
+                            required
+                        />
+                    </twig:FormField>
+                </div>
+
+                <twig:FormField for="contact_topic" label="Topic or plan" help="Links from the Pricing page pre-select the matching plan here.">
+                    <twig:Select id="contact_topic" name="topic" aria-describedby="contact_topic_help">
+                        {% for key, label in topics %}
+                            <option value="{{ key }}"{% if values.topic == key %} selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </twig:Select>
+                </twig:FormField>
+
+                <twig:FormField for="contact_message" label="Message" help="At least 10 characters." error="{{ errors.message ?? null }}" required>
+                    <twig:Textarea
+                        id="contact_message"
+                        name="message"
+                        rows="5"
+                        placeholder="Tell us about what you are building and how we can help..."
+                        aria-invalid="{{ errors.message is defined ? 'true' : 'false' }}"
+                        aria-describedby="{{ errors.message is defined ? 'contact_message_error' : 'contact_message_help' }}"
+                        required
+                    >{{ values.message }}</twig:Textarea>
+                </twig:FormField>
+
+                <div class="flex items-center gap-2.5">
+                    <twig:Checkbox id="contact_copy" name="copy" value="1" :checked="values.copy" />
+                    <twig:Label for="contact_copy" class="mb-0 cursor-pointer font-normal text-body">Send me a copy of this message</twig:Label>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 pt-2">
+                    <twig:Button type="submit">
+                        <twig:ux:icon name="flowbite:envelope-outline" class="me-2 size-4" aria-hidden="true" />
+                        Send message
+                    </twig:Button>
+                    <twig:Button as="a" href="{{ path('site_pricing') }}" variant="ghost">Back to pricing</twig:Button>
+                </div>
+            </form>
+        </twig:Card>
+
+        <aside class="space-y-6">
+            <twig:Card class="space-y-4">
+                <h2 class="text-base font-semibold text-heading">Direct channels</h2>
+                <p class="text-sm leading-relaxed text-body">
+                    Replace these sample details in <code class="font-mono text-heading">templates/site/contact.html.twig</code> with your own support inbox or calendar link.
+                </p>
+                <dl class="space-y-3 border-t border-default pt-4 text-sm">
+                    <div>
+                        <dt class="text-xs font-medium uppercase tracking-wider text-body-subtle">Email</dt>
+                        <dd class="mt-0.5"><a href="mailto:hello@example.com" class="font-medium text-fg-brand hover:underline">hello@example.com</a></dd>
+                    </div>
+                    <div>
+                        <dt class="text-xs font-medium uppercase tracking-wider text-body-subtle">Hours</dt>
+                        <dd class="mt-0.5 text-heading">Mon–Fri, 09:00–17:00 UTC</dd>
+                    </div>
+                </dl>
+            </twig:Card>
+
+            <twig:Card class="space-y-4">
+                <h2 class="text-base font-semibold text-heading">Sample team contacts</h2>
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3">
+                        <twig:Avatar size="sm">
+                            <twig:Avatar:Fallback>AR</twig:Avatar:Fallback>
+                        </twig:Avatar>
+                        <div class="min-w-0">
+                            <p class="truncate text-sm font-medium text-heading">Alex Rivera</p>
+                            <p class="truncate text-xs text-body">Product &amp; onboarding</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <twig:Avatar size="sm">
+                            <twig:Avatar:Fallback>MK</twig:Avatar:Fallback>
+                        </twig:Avatar>
+                        <div class="min-w-0">
+                            <p class="truncate text-sm font-medium text-heading">Mina Kowalski</p>
+                            <p class="truncate text-xs text-body">Solutions engineering</p>
+                        </div>
+                    </div>
+                </div>
+            </twig:Card>
+        </aside>
+    </div>
+{% endblock %}

@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../schema.json
+twig:
+    file_name_pattern: '*.twig'
+    globals:
+        site_name: 'Northstar'
+
+when@test:
+    twig:
+        strict_variables: true

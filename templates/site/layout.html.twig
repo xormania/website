@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block page_title %}{{ site_name }}{% endblock %} · {{ site_name }}</title>
+    <link rel="icon" href="data:,">
+    <script src="{{ asset('theme-init.js') }}"></script>
+    {{ importmap('app') }}
+</head>
+<body class="min-h-svh flex flex-col bg-neutral-primary text-body antialiased uxor-page-transition">
+    <a class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-base focus:bg-brand focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-fg-on-brand" href="#content">Skip to content</a>
+
+    <div class="sticky top-0 z-30 border-b border-default bg-neutral-primary-soft/95 backdrop-blur-sm">
+        <twig:Navbar navLabel="Main navigation" class="mx-auto w-full max-w-6xl border-b-0 bg-transparent px-4 sm:px-6">
+            <twig:block name="menu">
+                <twig:MobileNav id="mobile-menu" label="Main navigation">
+                    <twig:block name="header">
+                        <span class="inline-flex items-center gap-2 font-semibold text-heading">
+                            <span class="inline-flex size-7 items-center justify-center rounded-sm bg-brand text-fg-on-brand">
+                                <twig:ux:icon name="flowbite:layers-outline" class="size-4" aria-hidden="true" />
+                            </span>
+                            {{ site_name }}
+                        </span>
+                    </twig:block>
+                    {{ include('site/_menu.html.twig', {menuId: 'mobile-links', direction: 'vertical'}) }}
+                </twig:MobileNav>
+            </twig:block>
+
+            <twig:block name="brand">
+                <a href="{{ path('site_home') }}" class="inline-flex items-center gap-2.5 whitespace-nowrap text-base font-semibold tracking-tight text-heading hover:text-fg-brand">
+                    <span class="inline-flex size-8 shrink-0 items-center justify-center rounded-sm bg-brand text-fg-on-brand shadow-xs">
+                        <twig:ux:icon name="flowbite:layers-outline" class="size-4" aria-hidden="true" />
+                    </span>
+                    <span>{{ site_name }}</span>
+                </a>
+            </twig:block>
+
+            <twig:block name="nav">
+                {{ include('site/_menu.html.twig', {menuId: 'desktop-links', direction: 'horizontal'}) }}
+            </twig:block>
+
+            <twig:block name="actions">
+                <twig:ThemeToggle />
+                <twig:Modal id="demo_modal">
+                    <twig:Modal:Trigger>
+                        <twig:Button size="sm" class="whitespace-nowrap" {{ ...modal_trigger_attrs }}>
+                            <span class="max-sm:hidden!">Request demo</span>
+                            <span class="sm:hidden!">Demo</span>
+                        </twig:Button>
+                    </twig:Modal:Trigger>
+
+                    <twig:Modal:Content class="max-w-md">
+                        <twig:Modal:Header>
+                            <twig:Modal:Title>Request a live walkthrough</twig:Modal:Title>
+                        </twig:Modal:Header>
+                        <form method="post" action="{{ path('site_demo_request') }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('site_demo_request') }}">
+                            <input type="hidden" name="return_to" value="{{ app.request.pathInfo }}">
+                            <twig:Modal:Body class="space-y-4">
+                                <p class="text-sm text-body">
+                                    Leave your work email and we will follow up with a short tailored demo of {{ site_name }}.
+                                </p>
+                                <twig:FormField for="demo_email" label="Work email" required>
+                                    <twig:Input id="demo_email" name="email" type="email" placeholder="alex@company.example" autocomplete="email" required />
+                                </twig:FormField>
+                                <twig:FormField for="demo_team_size" label="Team size">
+                                    <twig:Select id="demo_team_size" name="team_size">
+                                        <option value="1–5 people">1–5 people</option>
+                                        <option value="6–25 people">6–25 people</option>
+                                        <option value="26+ people">26+ people</option>
+                                    </twig:Select>
+                                </twig:FormField>
+                            </twig:Modal:Body>
+                            <twig:Modal:Footer>
+                                <twig:Button type="submit" size="sm">Send request</twig:Button>
+                                <twig:Modal:Close>
+                                    <twig:Button type="button" variant="outline" size="sm" {{ ...modal_close_attrs }}>Cancel</twig:Button>
+                                </twig:Modal:Close>
+                            </twig:Modal:Footer>
+                        </form>
+                    </twig:Modal:Content>
+                </twig:Modal>
+            </twig:block>
+        </twig:Navbar>
+    </div>
+
+    <main id="content" tabindex="-1" class="mx-auto w-full max-w-6xl flex-1 space-y-10 px-4 py-8 sm:px-6 sm:py-12">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="mt-auto border-t border-default bg-neutral-secondary-soft">
+        <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+            <div class="grid gap-8 md:grid-cols-4">
+                <div class="space-y-3 md:col-span-2">
+                    <a href="{{ path('site_home') }}" class="inline-flex items-center gap-2 text-base font-semibold text-heading">
+                        <span class="inline-flex size-7 items-center justify-center rounded-sm bg-brand text-fg-on-brand">
+                            <twig:ux:icon name="flowbite:layers-outline" class="size-4" aria-hidden="true" />
+                        </span>
+                        <span>{{ site_name }}</span>
+                    </a>
+                    <p class="max-w-md text-sm leading-relaxed text-body">
+                        An editable Symfony 8.2 website starter powered by UXor Toolkit components, Turbo Drive navigation, and Tailwind CSS semantic tokens.
+                    </p>
+                    <p class="inline-flex items-center gap-2 text-xs font-medium text-body">
+                        <twig:Indicator variant="success" />
+                        All starter routes and components operational
+                    </p>
+                </div>
+
+                <div class="space-y-3">
+                    <h2 class="text-xs font-semibold uppercase tracking-wider text-heading">Product</h2>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="{{ path('site_home') }}" class="text-body hover:text-heading">Home</a></li>
+                        <li><a href="{{ path('site_features') }}" class="text-body hover:text-heading">Features</a></li>
+                        <li><a href="{{ path('site_pricing') }}" class="text-body hover:text-heading">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-3">
+                    <h2 class="text-xs font-semibold uppercase tracking-wider text-heading">Support</h2>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="{{ path('site_help') }}" class="text-body hover:text-heading">Help &amp; FAQ</a></li>
+                        <li><a href="{{ path('site_contact') }}" class="text-body hover:text-heading">Contact</a></li>
+                        <li><a href="https://github.com/xormania/uxor" class="text-body hover:text-heading">UXor Toolkit</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-8 flex flex-col gap-2 border-t border-default pt-6 text-xs text-body-subtle sm:flex-row sm:items-center sm:justify-between">
+                <p>{{ site_name }} starter · Customize the brand name in <code class="font-mono text-heading">config/packages/twig.yaml</code>.</p>
+                <p>Built with Symfony 8.2 &amp; UXor 0.3.6</p>
+            </div>
+        </div>
+    </footer>
+
+    <twig:ToastRegion class="bottom-14" />
+    {% for variant in ['success', 'danger', 'warning', 'info'] %}
+        {% for message in app.flashes(variant) %}
+            <twig:Toast:Stream variant="{{ variant }}">{{ message }}</twig:Toast:Stream>
+        {% endfor %}
+    {% endfor %}
+</body>
+</html>

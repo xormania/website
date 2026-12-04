@@ -1,0 +1,137 @@
+{% extends 'site/layout.html.twig' %}
+
+{% block page_title %}Pricing{% endblock %}
+
+{% block content %}
+    <twig:PageHeader title="Pricing" description="Switch billing periods in place. Selecting any plan pre-fills the Contact form topic automatically.">
+        <twig:block name="before">
+            <div class="mb-3">
+                <twig:Breadcrumb>
+                    <twig:Breadcrumb:Item href="{{ path('site_home') }}">
+                        <twig:ux:icon name="flowbite:home-solid" class="size-4" aria-hidden="true" />
+                        Home
+                    </twig:Breadcrumb:Item>
+                    <twig:Breadcrumb:Item>Pricing</twig:Breadcrumb:Item>
+                </twig:Breadcrumb>
+            </div>
+        </twig:block>
+        <twig:block name="actions">
+            <twig:Button as="a" href="{{ path('site_help') }}" variant="outline">Read FAQ</twig:Button>
+        </twig:block>
+    </twig:PageHeader>
+
+    {% set plans = [
+        {
+            key: 'starter',
+            name: 'Starter',
+            tagline: 'For personal projects and quick prototypes.',
+            monthly: '$0',
+            annual: '$0',
+            period: '/ month',
+            featured: false,
+            cta: 'Start free',
+            items: [
+                'All 26 installed UXor starter recipes',
+                'Symfony 8.2 + AssetMapper + Tailwind v4',
+                'Light & dark theme tokens',
+                'MIT licensed, host anywhere',
+            ],
+        },
+        {
+            key: 'team',
+            name: 'Team',
+            tagline: 'For growing product teams shipping weekly.',
+            monthly: '$49',
+            annual: '$39',
+            period: '/ month',
+            featured: true,
+            cta: 'Choose Team plan',
+            items: [
+                'Everything in Starter',
+                'Shared component conventions & tokens',
+                'CSRF-protected forms & Turbo Streams',
+                'Priority onboarding walkthrough',
+            ],
+        },
+        {
+            key: 'enterprise',
+            name: 'Enterprise',
+            tagline: 'For custom design systems and compliance needs.',
+            monthly: 'Custom',
+            annual: 'Custom',
+            period: '',
+            featured: false,
+            cta: 'Talk to sales',
+            items: [
+                'Everything in Team',
+                'Custom design token mapping',
+                'Dedicated architecture review',
+                'Custom SLA & security support',
+            ],
+        },
+    ] %}
+
+    <twig:Tabs defaultValue="annual" class="w-full">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+            <twig:Tabs:List variant="pill">
+                <twig:Tabs:Trigger value="annual">
+                    Annual billing
+                    <twig:Badge variant="success" class="ms-2">Save 20%</twig:Badge>
+                </twig:Tabs:Trigger>
+                <twig:Tabs:Trigger value="monthly">Monthly billing</twig:Tabs:Trigger>
+            </twig:Tabs:List>
+            <p class="text-xs text-body-subtle">Sample tiers — replace prices and features in <code class="font-mono text-heading">templates/site/pricing.html.twig</code>.</p>
+        </div>
+
+        {% for billing in ['annual', 'monthly'] %}
+            <twig:Tabs:Content value="{{ billing }}" class="pt-6">
+                <div class="grid gap-6 lg:grid-cols-3">
+                    {% for plan in plans %}
+                        <twig:Card class="flex flex-col {{ plan.featured ? 'border-brand ring-1 ring-brand-subtle' : '' }}">
+                            <twig:Card:Header class="space-y-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <twig:Card:Title as="h2">{{ plan.name }}</twig:Card:Title>
+                                    {% if plan.featured %}
+                                        <twig:Badge variant="brand">Most popular</twig:Badge>
+                                    {% endif %}
+                                </div>
+                                <p class="min-h-10 text-sm text-body">{{ plan.tagline }}</p>
+                            </twig:Card:Header>
+
+                            <twig:Card:Content class="mt-6 flex-1 space-y-6">
+                                <div class="flex items-baseline gap-1.5">
+                                    <span class="text-4xl font-bold tracking-tight text-heading">
+                                        {{ billing == 'annual' ? plan.annual : plan.monthly }}
+                                    </span>
+                                    {% if plan.period %}
+                                        <span class="text-sm text-body">{{ plan.period }}</span>
+                                    {% endif %}
+                                </div>
+
+                                <ul class="space-y-3 text-sm text-body">
+                                    {% for feature in plan.items %}
+                                        <li class="flex items-start gap-2.5">
+                                            <twig:ux:icon name="flowbite:check-circle-outline" class="mt-0.5 size-4 shrink-0 text-fg-success" aria-hidden="true" />
+                                            <span>{{ feature }}</span>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </twig:Card:Content>
+
+                            <twig:Card:Footer class="mt-8">
+                                <twig:Button
+                                    as="a"
+                                    href="{{ path('site_contact', {plan: plan.key}) }}"
+                                    variant="{{ plan.featured ? 'brand' : 'outline' }}"
+                                    class="w-full"
+                                >
+                                    {{ plan.cta }}
+                                </twig:Button>
+                            </twig:Card:Footer>
+                        </twig:Card>
+                    {% endfor %}
+                </div>
+            </twig:Tabs:Content>
+        {% endfor %}
+    </twig:Tabs>
+{% endblock %}

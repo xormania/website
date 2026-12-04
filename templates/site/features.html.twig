@@ -1,0 +1,120 @@
+{% extends 'site/layout.html.twig' %}
+
+{% block page_title %}Features{% endblock %}
+
+{% block content %}
+    <twig:PageHeader title="Features" description="Consistent UXor components wired together with Symfony 8.2, Turbo Drive, and semantic theme tokens.">
+        <twig:block name="before">
+            <div class="mb-3">
+                <twig:Breadcrumb>
+                    <twig:Breadcrumb:Item href="{{ path('site_home') }}">
+                        <twig:ux:icon name="flowbite:home-solid" class="size-4" aria-hidden="true" />
+                        Home
+                    </twig:Breadcrumb:Item>
+                    <twig:Breadcrumb:Item>Features</twig:Breadcrumb:Item>
+                </twig:Breadcrumb>
+            </div>
+        </twig:block>
+        <twig:block name="actions">
+            <twig:Button as="a" href="{{ path('site_pricing') }}">View pricing</twig:Button>
+            <twig:Button as="a" href="{{ path('site_contact') }}" variant="outline">Contact us</twig:Button>
+        </twig:block>
+    </twig:PageHeader>
+
+    <section class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {% set features = [
+            {
+                icon: 'flowbite:rocket-outline',
+                badge: 'Navigation',
+                title: 'Turbo Drive transitions',
+                copy: 'Link navigation swaps pages without full browser reloads, shows a themed progress bar, and preserves persistent regions like toasts.',
+            },
+            {
+                icon: 'flowbite:moon-outline',
+                badge: 'Theming',
+                title: 'Light & dark parity',
+                copy: 'Pre-paint theme initialization respects OS preferences, stores explicit user choices, and updates every surface through UXor semantic roles.',
+            },
+            {
+                icon: 'flowbite:shield-check-outline',
+                badge: 'Forms',
+                title: 'CSRF & inline validation',
+                copy: 'Forms validate CSRF tokens and user input on the server, return HTTP 422 on errors for Turbo, and bind inline messages with FormField.',
+            },
+            {
+                icon: 'flowbite:bell-outline',
+                badge: 'Feedback',
+                title: 'Live Turbo Stream toasts',
+                copy: 'Flash messages stream into a polite live ToastRegion that survives redirects, pauses on hover or focus, and dismisses cleanly.',
+            },
+            {
+                icon: 'flowbite:grid-outline',
+                badge: 'Overlays',
+                title: 'Native modals & drawers',
+                copy: 'The header demo modal and mobile navigation drawer use native <dialog> elements with backdrop dismiss, Escape handling, and focus return.',
+            },
+            {
+                icon: 'flowbite:terminal-outline',
+                badge: 'Tooling',
+                title: 'Agent-ready with Mate',
+                copy: 'xormania/uxor ships in require-dev with Symfony AI Mate tools, recipe lookup, setup commands, and headless browser diagnostics.',
+            },
+        ] %}
+
+        {% for item in features %}
+            <twig:Card class="flex flex-col">
+                <twig:Card:Header class="flex items-start justify-between gap-3">
+                    <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-base bg-brand-softer text-fg-brand">
+                        <twig:ux:icon name="{{ item.icon }}" class="size-5" aria-hidden="true" />
+                    </span>
+                    <twig:Badge variant="gray" border="bordered">{{ item.badge }}</twig:Badge>
+                </twig:Card:Header>
+                <twig:Card:Content class="mt-4 flex-1 space-y-2">
+                    <h2 class="text-lg font-semibold text-heading">{{ item.title }}</h2>
+                    <p class="text-sm leading-relaxed text-body">{{ item.copy }}</p>
+                </twig:Card:Content>
+            </twig:Card>
+        {% endfor %}
+    </section>
+
+    <section class="space-y-4">
+        <div class="space-y-1">
+            <h2 class="text-xl font-semibold tracking-tight text-heading">Recipe inventory</h2>
+            <p class="text-sm text-body">Core site recipes are already installed; add heavier app recipes only when your product needs them.</p>
+        </div>
+
+        <div class="relative overflow-x-auto rounded-base border border-default bg-neutral-primary-soft shadow-xs">
+            <twig:Table>
+                <twig:Table:Header>
+                    <twig:Table:Row>
+                        <twig:Table:Head>Capability</twig:Table:Head>
+                        <twig:Table:Head>UXor recipes</twig:Table:Head>
+                        <twig:Table:Head>Status</twig:Table:Head>
+                    </twig:Table:Row>
+                </twig:Table:Header>
+                <twig:Table:Body>
+                    <twig:Table:Row>
+                        <twig:Table:Head scope="row" class="font-medium text-heading">Navigation &amp; shell</twig:Table:Head>
+                        <twig:Table:Cell><code class="font-mono text-xs">navbar</code>, <code class="font-mono text-xs">nav-menu</code>, <code class="font-mono text-xs">mobile-nav</code>, <code class="font-mono text-xs">drawer</code>, <code class="font-mono text-xs">breadcrumb</code>, <code class="font-mono text-xs">page-header</code></twig:Table:Cell>
+                        <twig:Table:Cell><twig:Badge variant="success">Included</twig:Badge></twig:Table:Cell>
+                    </twig:Table:Row>
+                    <twig:Table:Row>
+                        <twig:Table:Head scope="row" class="font-medium text-heading">Interactive UI &amp; feedback</twig:Table:Head>
+                        <twig:Table:Cell><code class="font-mono text-xs">tabs</code>, <code class="font-mono text-xs">modal</code>, <code class="font-mono text-xs">toast</code>, <code class="font-mono text-xs">alert</code>, <code class="font-mono text-xs">theme-toggle</code></twig:Table:Cell>
+                        <twig:Table:Cell><twig:Badge variant="success">Included</twig:Badge></twig:Table:Cell>
+                    </twig:Table:Row>
+                    <twig:Table:Row>
+                        <twig:Table:Head scope="row" class="font-medium text-heading">Forms &amp; data display</twig:Table:Head>
+                        <twig:Table:Cell><code class="font-mono text-xs">form-field</code>, <code class="font-mono text-xs">input</code>, <code class="font-mono text-xs">select</code>, <code class="font-mono text-xs">textarea</code>, <code class="font-mono text-xs">checkbox</code>, <code class="font-mono text-xs">card</code>, <code class="font-mono text-xs">stat-card</code>, <code class="font-mono text-xs">table</code></twig:Table:Cell>
+                        <twig:Table:Cell><twig:Badge variant="success">Included</twig:Badge></twig:Table:Cell>
+                    </twig:Table:Row>
+                    <twig:Table:Row>
+                        <twig:Table:Head scope="row" class="font-medium text-heading">App workflows (optional)</twig:Table:Head>
+                        <twig:Table:Cell><code class="font-mono text-xs">data-table</code>, <code class="font-mono text-xs">chart</code>, <code class="font-mono text-xs">date-picker</code>, <code class="font-mono text-xs">editor</code>, <code class="font-mono text-xs">oauth</code></twig:Table:Cell>
+                        <twig:Table:Cell><twig:Badge variant="gray" border="bordered">Via ux:install</twig:Badge></twig:Table:Cell>
+                    </twig:Table:Row>
+                </twig:Table:Body>
+            </twig:Table>
+        </div>
+    </section>
+{% endblock %}
